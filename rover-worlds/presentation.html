@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Миры ровера по seed</title>
+<style>
+@page { size: 960px 540px; margin: 0 }
+* { box-sizing: border-box }
+body { margin:0; font:22px/1.45 "Segoe UI Variable", "Segoe UI", sans-serif; color:#eef1ff; background:#0d1226; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+section { position:relative; width:960px; height:540px; padding:48px 56px; break-after:page;
+background:radial-gradient(1.3px 1.3px at 20% 15%,#fff9 60%,transparent),radial-gradient(1px 1px at 38% 76%,#fffa 60%,transparent),radial-gradient(1.4px 1.4px at 82% 24%,#fff9 60%,transparent),radial-gradient(1px 1px at 70% 81%,#fff9 60%,transparent),radial-gradient(ellipse at 108% 110%,#282443,transparent 60%),#0d1226 }
+section:last-child {break-after:auto}
+h1,h2,h3,b {font-family:Bahnschrift,"Segoe UI",sans-serif}
+h1 {font-size:66px; line-height:1.02; margin:14px 0 26px}
+h2 {font-size:42px; line-height:1.12; margin:0 0 30px}
+h3 {font-size:26px; color:#ffd36b; margin:0 0 12px}
+p {margin:12px 0}
+code,pre,.tile {font-family:"Cascadia Code",Consolas,monospace}
+code {color:#a6dafb}
+pre {font-size:24px; background:#18203d; border-left:4px solid #ffd36b; padding:20px 28px; margin:0 0 22px}
+.row {display:flex; gap:20px; align-items:stretch}
+.card {flex:1; background:#18203d; padding:23px; border-radius:12px}
+.ask {margin-top:28px; color:#ffd36b; font-weight:600}
+.cover {display:flex; align-items:center; justify-content:space-between}
+.cover article {max-width:490px}
+.label {color:#ffd36b; font:700 15px Bahnschrift,sans-serif; letter-spacing:2px}
+.map {display:grid; grid-template-columns:repeat(4,50px); gap:5px; rotate:-5deg; margin-right:14px}
+.tile {height:50px; background:#263054; border-radius:6px; display:grid; place-items:center; color:#8894ba}
+.open {background:#cba96c; color:#17213c; font-weight:700}
+footer {position:absolute; bottom:20px; left:56px; right:56px; display:flex; justify-content:space-between; color:#9aa3c7; font-size:13px}
+.journey {display:flex; gap:15px; align-items:center; margin:28px 0}
+.stop {flex:1; padding:25px 14px; background:#18203d; border-radius:10px; text-align:center}
+.arrow {color:#ffd36b; font-size:26px}
+</style>
+</head>
+<body>
+<section class="cover"><article><div class="label">КОСМОПОРТ · ПРАКТИКУМ</div><h1>Миры ровера<br>по seed</h1><p>Сегодня класс отправляется в одну экспедицию. Сможешь уйти в личный мир и вернуться точно к месту остановки?</p></article>
+<div class="map" aria-label="Условный фрагмент карты"><span class="tile">?</span><span class="tile">?</span><span class="tile">?</span><span class="tile">?</span><span class="tile open">·</span><span class="tile open">Б</span><span class="tile">?</span><span class="tile">?</span><span class="tile open">А</span><span class="tile open">·</span><span class="tile open">·</span><span class="tile">?</span></div>
+<footer><span>Барханья · продолжение экспедиции</span><span>1 / 6</span></footer></section>
+
+<section><h2>Кто задаёт маршрут экспедиции?</h2><p>Seed — имя, по которому генератор воспроизводит карту. Например, учитель может назвать её «Ветер».</p>
+<div class="row"><article class="card"><h3>Общий мир</h3>Учитель выбирает seed для класса. Все роверы видят один рельеф и вместе открывают клетки на проекторе.</article>
+<article class="card"><h3>Личный мир</h3>Ученик выбирает seed для тренировки. Здесь генератор учитывает и имя мира, и самого игрока.</article></div>
+<p class="ask">Какие данные в общей экспедиции стоит хранить у каждого свои?</p>
+<footer><span>Барханья · мир и игрок</span><span>2 / 6</span></footer></section>
+
+<section><h2>Паспорт мира лежит в ответе сканера</h2><p>Выполни <code>GET /rover/scan</code> со своим ключом. Найди вложенный словарь <code>world</code>. Вот фрагмент выдуманного ответа.</p>
+<pre>{
+  "world": {"mode": "shared", "name": "Ветер"},
+  "x": 2, "y": 1
+}</pre>
+<p>Как достать имя экспедиции? Что в этом ответе может отличаться у двух учеников, которые работают на одной карте?</p>
+<footer><span>Барханья · сканер</span><span>3 / 6</span></footer></section>
+
+<section><h2>Разведка в паре</h2><div class="row"><article class="card"><h3>Разведчик</h3>Посмотри <code>around</code>. Выбери безопасную соседнюю клетку и проедь один шаг. Запиши координаты до и после.</article>
+<article class="card"><h3>Наблюдатель</h3>Открой <code>/rover.html</code>. Найди оба имени. Дождись обновления карты и назови клетку, куда приехал напарник.</article></div>
+<p class="ask">Если процент разведки остался прежним, как доказать, что ровер действительно сделал шаг?</p>
+<footer><span>Барханья · общая карта</span><span>4 / 6</span></footer></section>
+
+<section><h2>Эксперимент с возвращением</h2><p>Выбери личный мир через <code>POST /rover/world</code> и передай его имя в поле <code>name</code>. Сделай безопасный шаг и запиши показания.</p>
+<div class="journey"><div class="stop"><b>Личный мир</b><br>Снимок A</div><div class="arrow">→</div><div class="stop"><b>Мир класса</b><br>Тело <code>{}</code></div><div class="arrow">→</div><div class="stop"><b>Тот же личный</b><br>Снимок Б</div></div>
+<p class="ask">До второго сканирования предскажи координаты. Какие поля снимков А и Б позволят проверить прогноз?</p>
+<footer><span>Барханья · проверка гипотезы</span><span>5 / 6</span></footer></section>
+
+<section><h2>Сколько клеток исследовал класс?</h2><p>Запроси <code>GET /rover/map</code>. Каждая строка <code>rows</code> описывает один ряд карты. Знак вопроса означает туман.</p>
+<pre>["??.?",     <span style="color:#aab5d6">← север</span>
+ ".?..",
+ "B..?",     <span style="color:#aab5d6">← юг</span>
+]</pre>
+<p>Посчитай открытые клетки на этом учебном фрагменте. Как проверить свою программу по полю <code>explored</code> на карте любого размера?</p>
+<footer><span>Барханья · отчёт экипажа</span><span>6 / 6</span></footer></section>
+</body></html>
